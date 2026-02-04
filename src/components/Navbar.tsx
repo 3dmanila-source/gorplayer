@@ -10,7 +10,7 @@ import { useRouter } from 'next/navigation';
 export default function Navbar() {
     const [isScrolled, setIsScrolled] = useState(false);
     const [showDropdown, setShowDropdown] = useState(false);
-    const { user, logout } = useAuth();
+    const { user, logout, isAdmin } = useAuth();
     const router = useRouter();
 
     useEffect(() => {
@@ -52,6 +52,9 @@ export default function Navbar() {
                     <Link href="/films" className="hover:text-gray-300 transition hover:underline">Films</Link>
                     <Link href="/new" className="hover:text-gray-300 transition hover:underline">New & Popular</Link>
                     <Link href="/list" className="hover:text-gray-300 transition hover:underline">My List</Link>
+                    {isAdmin && (
+                        <Link href="/admin" className="hover:text-gray-300 transition hover:underline text-orange-500">Admin</Link>
+                    )}
                 </div>
             </div>
 
@@ -65,9 +68,8 @@ export default function Navbar() {
 
                 {/* User Menu */}
                 <div
-                    className="flex flex-row items-center gap-2 cursor-pointer relative group"
-                    onMouseEnter={() => setShowDropdown(true)}
-                    onMouseLeave={() => setShowDropdown(false)}
+                    className="flex flex-row items-center gap-2 cursor-pointer relative"
+                    onClick={() => setShowDropdown(!showDropdown)}
                 >
                     <div className="w-8 h-8 bg-red-600 rounded flex items-center justify-center overflow-hidden">
                         <User size={16} />
@@ -82,7 +84,10 @@ export default function Navbar() {
 
                     {/* Dropdown Menu */}
                     {showDropdown && (
-                        <div className="absolute top-full right-0 mt-4 w-56 bg-black/90 border border-gray-700 rounded-md shadow-xl py-2">
+                        <div
+                            className="absolute top-full right-0 mt-4 w-56 bg-black/90 border border-gray-700 rounded-md shadow-xl py-2"
+                            onClick={(e) => e.stopPropagation()}
+                        >
                             <div className="px-4 py-3 border-b border-gray-700">
                                 <div className="flex items-center gap-3">
                                     <div className="w-8 h-8 bg-red-600 rounded flex items-center justify-center">
